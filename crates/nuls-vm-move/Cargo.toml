@@ -1,0 +1,28 @@
+[package]
+name = "nuls-vm-move"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+nuls-core = { path = "../nuls-core" }
+nuls-vm-core = { path = "../nuls-vm-core" }
+bcs = "0.1.6"
+bytes = "1"
+move-binary-format = { git = "https://github.com/move-language/move-on-aptos.git", rev = "66a9fe4dfb8b4326f743337129fd32669abbcf68", package = "move-binary-format", default-features = false }
+move-core-types = { git = "https://github.com/move-language/move-on-aptos.git", rev = "66a9fe4dfb8b4326f743337129fd32669abbcf68", package = "move-core-types", default-features = false }
+move-vm-runtime = { git = "https://github.com/move-language/move-on-aptos.git", rev = "66a9fe4dfb8b4326f743337129fd32669abbcf68", package = "move-vm-runtime", default-features = false }
+move-vm-types = { git = "https://github.com/move-language/move-on-aptos.git", rev = "66a9fe4dfb8b4326f743337129fd32669abbcf68", package = "move-vm-types", default-features = false }
+serde = { version = "1", features = ["derive"] }
+
+[features]
+default = []
+# Kept as a compatibility feature for downstream manifests. The runtime is
+# now a normal fixed-revision Git dependency of this crate.
+sui-runtime = []
+
+[dev-dependencies]
+move-compiler = { git = "https://github.com/move-language/move-on-aptos.git", rev = "66a9fe4dfb8b4326f743337129fd32669abbcf68", package = "move-compiler", default-features = false }
+tempfile = "3"

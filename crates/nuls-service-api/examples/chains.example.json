@@ -1,0 +1,53 @@
+[
+  {
+    "schemaVersion": 1,
+    "key": "mars-testnet",
+    "adapter": "nuls-mars",
+    "identity": {
+      "expectedChainId": 2,
+      "displayName": "NULS Mars Testnet",
+      "shortName": "Mars Testnet",
+      "nativeAsset": { "symbol": "NULS", "decimals": 12 }
+    },
+    "endpoints": {
+      "apiBaseUrlEnv": "MARS_TESTNET_NULS_API_URL",
+      "apiAuthTokenEnv": "MARS_TESTNET_NULS_API_TOKEN"
+    },
+    "finality": { "mode": "confirmations", "confirmations": 12 },
+    "capabilities": {
+      "blocks": true,
+      "transactions": true,
+      "accounts": true,
+      "contracts": true,
+      "validators": false,
+      "assets": false,
+      "logs": false,
+      "tokenTransfers": false
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "key": "partner-mars",
+    "adapter": "nuls-mars",
+    "identity": {
+      "expectedChainId": 7011,
+      "displayName": "Partner Mars",
+      "shortName": "Partner",
+      "nativeAsset": { "symbol": "PMARS", "decimals": 12 }
+    },
+    "endpoints": {
+      "apiBaseUrlEnv": "PARTNER_MARS_NULS_API_URL"
+    },
+    "finality": { "mode": "confirmations", "confirmations": 8 },
+    "capabilities": {
+      "blocks": true,
+      "transactions": true,
+      "accounts": true,
+      "contracts": false,
+      "validators": false,
+      "assets": false,
+      "logs": false,
+      "tokenTransfers": false
+    }
+  }
+]

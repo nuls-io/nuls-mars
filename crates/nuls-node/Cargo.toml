@@ -1,0 +1,78 @@
+[package]
+name = "nuls-node"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+ctrlc = { version = "3.5.2", features = ["termination"] }
+libc = "0.2"
+log.workspace = true
+nuls-account = { path = "../nuls-account" }
+nuls-ai-service = { path = "../nuls-ai-service" }
+nuls-api-bridge = { path = "../nuls-api-bridge" }
+nuls-block = { path = "../nuls-block" }
+nuls-contract = { path = "../nuls-contract" }
+nuls-consensus = { path = "../nuls-consensus" }
+nuls-consensus-aipow = { path = "../nuls-consensus-aipow" }
+nuls-consensus-poc = { path = "../nuls-consensus-poc" }
+nuls-consensus-pbft = { path = "../nuls-consensus-pbft" }
+nuls-core = { path = "../nuls-core" }
+nuls-crypto = { path = "../nuls-crypto" }
+nuls-crosschain = { path = "../nuls-crosschain" }
+nuls-ledger = { path = "../nuls-ledger" }
+nuls-module = { path = "../nuls-module" }
+nuls-network = { path = "../nuls-network" }
+nuls-protocol = { path = "../nuls-protocol" }
+nuls-storage = { path = "../nuls-storage" }
+nuls-transaction = { path = "../nuls-transaction" }
+rand_core.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+sha3.workspace = true
+thiserror.workspace = true
+toml = "0.8"
+zeroize = "1"
+
+[[bin]]
+name = "nuls-mainnet-genesis-check"
+path = "src/bin/nuls_mainnet_genesis_check.rs"
+
+[[bin]]
+name = "nuls-poc-genesis-check"
+path = "src/bin/nuls_poc_genesis_check.rs"
+
+[[bin]]
+name = "nuls-proposer-signer"
+path = "src/bin/nuls_proposer_signer.rs"
+
+[[bin]]
+name = "nuls-pbft-signer"
+path = "src/bin/nuls_pbft_signer.rs"
+
+[[bin]]
+name = "nuls-storage-migrate"
+path = "src/bin/nuls_storage_migrate.rs"
+
+[[bin]]
+name = "nuls-testnet-rekey-transport"
+path = "src/bin/nuls_testnet_rekey_transport.rs"
+
+[[bin]]
+name = "nuls-rekey-transport"
+path = "src/bin/nuls_rekey_transport.rs"
+
+[dev-dependencies]
+bcs = "0.1.6"
+move-binary-format = { git = "https://github.com/move-language/move-on-aptos.git", rev = "66a9fe4dfb8b4326f743337129fd32669abbcf68", package = "move-binary-format", default-features = false }
+move-compiler = { git = "https://github.com/move-language/move-on-aptos.git", rev = "66a9fe4dfb8b4326f743337129fd32669abbcf68", package = "move-compiler", default-features = false }
+move-core-types = { git = "https://github.com/move-language/move-on-aptos.git", rev = "66a9fe4dfb8b4326f743337129fd32669abbcf68", package = "move-core-types", default-features = false }
+nuls-vm-svm = { path = "../nuls-vm-svm" }
+rlp = "0.5"
+secp256k1 = { version = "0.31", features = ["recovery"] }
+sha3.workspace = true
+solana-sbpf = "0.10"
+wat = "1"

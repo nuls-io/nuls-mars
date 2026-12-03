@@ -1,0 +1,17 @@
+[package]
+name = "nuls-vm-evm"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+nuls-core = { path = "../nuls-core" }
+nuls-vm-core = { path = "../nuls-vm-core" }
+hex = "0.4"
+revm = { version = "40", features = ["optional_no_base_fee"] }
+thiserror.workspace = true
+
+[dev-dependencies]
+nuls-storage = { path = "../nuls-storage" }

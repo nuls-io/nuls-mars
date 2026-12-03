@@ -1,0 +1,17 @@
+[package]
+name = "nuls-crypto"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+ed25519-dalek.workspace = true
+ml-dsa.workspace = true
+ml-kem.workspace = true
+nuls-core = { path = "../nuls-core" }
+rand_core.workspace = true
+sha3.workspace = true
+thiserror.workspace = true
+zeroize.workspace = true

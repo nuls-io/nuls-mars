@@ -1,0 +1,10 @@
+[workspace]
+
+[package]
+name = "nuls-vm-move-runtime-probe"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+move-vm-runtime = { git = "https://github.com/move-language/move-on-aptos.git", rev = "66a9fe4dfb8b4326f743337129fd32669abbcf68", package = "move-vm-runtime", default-features = false }

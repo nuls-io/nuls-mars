@@ -1,0 +1,18 @@
+[package]
+name = "nuls-network"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+chacha20poly1305.workspace = true
+curve25519-dalek.workspace = true
+log.workspace = true
+nuls-core = { path = "../nuls-core" }
+nuls-crypto = { path = "../nuls-crypto" }
+sha3.workspace = true
+snow.workspace = true
+thiserror.workspace = true
+zeroize.workspace = true

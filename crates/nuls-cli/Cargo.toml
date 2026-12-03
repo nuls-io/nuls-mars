@@ -1,0 +1,24 @@
+[package]
+name = "nuls-cli"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+nuls-api-bridge = { path = "../nuls-api-bridge" }
+nuls-core = { path = "../nuls-core" }
+nuls-crypto = { path = "../nuls-crypto" }
+nuls-transaction = { path = "../nuls-transaction" }
+rand_core.workspace = true
+rlp = "0.5"
+secp256k1 = { version = "0.31", features = ["recovery"] }
+serde_json = "1"
+sha3.workspace = true
+tungstenite = "0.28"
+zeroize.workspace = true
+
+[[bin]]
+name = "nuls-cli"
+path = "src/main.rs"

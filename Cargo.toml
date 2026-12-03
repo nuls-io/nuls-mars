@@ -1,0 +1,85 @@
+[workspace]
+members = [
+    "crates/nuls-core",
+    "crates/nuls-crypto",
+    "crates/nuls-transaction",
+    "crates/nuls-account",
+    "crates/nuls-storage",
+    "crates/nuls-block",
+    "crates/nuls-contract",
+    "crates/nuls-ledger",
+    "crates/nuls-module",
+    "crates/nuls-protocol",
+    "crates/nuls-network",
+    "crates/nuls-node",
+    "crates/nuls-consensus",
+    "crates/nuls-consensus-poc",
+    "crates/nuls-consensus-aipow",
+    "crates/nuls-consensus-pbft",
+    "crates/pbft-core",
+    "crates/nuls-ai-service",
+    "crates/nuls-api-bridge",
+    "crates/nuls-api",
+    "crates/nuls-service-api",
+    "crates/nuls-cli",
+    "crates/nuls-compute-pool",
+    "crates/nuls-vm-core",
+    "crates/nuls-vm-wasm",
+    "crates/nuls-vm-evm",
+    "crates/nuls-vm-svm",
+    "crates/nuls-vm-move",
+    "crates/nuls-chainbox",
+    "crates/nuls-crosschain",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/nuls-io/nuls-mars"
+rust-version = "1.96"
+
+[workspace.dependencies]
+ark-bls12-381 = { version = "0.5", default-features = false, features = ["curve"] }
+ark-crypto-primitives = { version = "0.5", default-features = false, features = ["r1cs", "sponge"] }
+ark-ff = { version = "0.5", default-features = false }
+ark-groth16 = { version = "0.5", default-features = false, features = ["r1cs"] }
+ark-r1cs-std = { version = "0.5", default-features = false }
+ark-relations = { version = "0.5", default-features = false }
+ark-serialize = { version = "0.5", default-features = false }
+ark-snark = { version = "0.5", default-features = false }
+ark-std = { version = "0.5", default-features = false }
+bs58 = "0.5"
+chacha20poly1305 = "0.10"
+log = "0.4"
+curve25519-dalek = "4"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+ml-dsa = { version = "=0.1.1", default-features = false, features = ["alloc", "getrandom", "zeroize"] }
+ml-kem = { version = "=0.3.2", default-features = false, features = ["alloc", "getrandom", "zeroize"] }
+rand_core = { version = "0.6", features = ["getrandom"] }
+sha3 = "0.10"
+snow = { version = "0.9", default-features = false, features = ["default-resolver"] }
+thiserror = "2"
+zeroize = { version = "1", features = ["zeroize_derive"] }
+
+# The isolated Docker testnet must retain the explicit debug-only testnet
+# admission gates while keeping deployable binaries small enough for a modest
+# remote host.  This profile is intentionally not used for a mainnet package.
+[profile.docker-testnet]
+inherits = "release"
+debug-assertions = true
+strip = "symbols"
+
+
+[package]
+name = "nuls-mars-pbft-open"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+nuls-core = { path = "crates/nuls-core" }
+nuls-crypto = { path = "crates/nuls-crypto" }
+pbft-core = { path = "crates/pbft-core" }

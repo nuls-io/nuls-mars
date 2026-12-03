@@ -1,0 +1,17 @@
+[package]
+name = "nuls-vm-wasm"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+nuls-vm-core = { path = "../nuls-vm-core" }
+anyhow = "1"
+# 49.0.4 also fixes the October 2026 sandbox/Cranelift advisories affecting
+# 49.0.1. Keep the minimum patched version explicit for future lock updates.
+wasmtime = "49.0.4"
+
+[dev-dependencies]
+wat = "1"

@@ -1,0 +1,27 @@
+[
+  {
+    "schemaVersion": 1,
+    "key": "mars-local",
+    "adapter": "nuls-mars",
+    "identity": {
+      "expectedChainId": 2,
+      "displayName": "NULS Mars Local Testnet",
+      "shortName": "Mars Local",
+      "nativeAsset": { "symbol": "NULS", "decimals": 12 }
+    },
+    "endpoints": {
+      "apiBaseUrlEnv": "MARS_LOCAL_NULS_API_URL"
+    },
+    "finality": { "mode": "pbft", "confirmations": 0 },
+    "capabilities": {
+      "blocks": true,
+      "transactions": true,
+      "accounts": true,
+      "contracts": false,
+      "validators": false,
+      "assets": false,
+      "logs": false,
+      "tokenTransfers": false
+    }
+  }
+]

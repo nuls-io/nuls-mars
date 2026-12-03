@@ -1,0 +1,1 @@
+Selected protocol and module code in this package is derived from the NULS Mars project. The upstream Cargo manifests identify the project code as dual-licensed under MIT OR Apache-2.0. Protocol compatibility constants are retained where required by the existing PBFT wire format.
